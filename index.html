@@ -1,0 +1,249 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SmallGiant Market - Buy & Sell + Services</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Poppins,sans-serif}
+body{background:#0b1220;color:#fff;overflow-x:hidden}
+
+/* NAV */
+.nav{
+position:fixed;top:15px;left:50%;transform:translateX(-50%);
+width:95%;max-width:1200px;
+background:rgba(255,255,255,0.08);
+backdrop-filter:blur(20px);
+padding:15px 25px;border-radius:50px;
+display:flex;justify-content:space-between;align-items:center;
+z-index:999;
+}
+.logo{font-size:24px;font-weight:800;color:#f4b400}
+.nav a{color:#fff;text-decoration:none;margin:0 10px;font-size:14px}
+
+/* HERO */
+.hero{
+height:90vh;
+display:flex;align-items:center;justify-content:center;
+text-align:center;
+background:linear-gradient(rgba(0,0,0,.6),rgba(0,0,0,.8)),
+url('https://images.unsplash.com/photo-1556741533-f6acd647d2fb?q=80&w=1800') center/cover;
+}
+.hero h1{font-size:3.5rem}
+.hero p{margin:10px 0 20px;color:#ccc}
+
+.gold{color:#f4b400}
+.btn{
+padding:12px 25px;border-radius:30px;
+text-decoration:none;font-weight:600;
+display:inline-block;margin:5px
+}
+.primary{background:#f4b400;color:#000}
+.outline{border:2px solid #fff;color:#fff}
+
+/* SECTIONS */
+section{padding:80px 8%}
+.title{text-align:center;font-size:2.2rem;margin-bottom:40px}
+
+/* GRID */
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:20px;
+}
+
+/* CARD */
+.card{
+background:rgba(255,255,255,0.06);
+border:1px solid rgba(255,255,255,0.1);
+padding:20px;border-radius:15px;
+backdrop-filter:blur(10px);
+transition:.3s;
+}
+.card:hover{transform:translateY(-8px)}
+.price{color:#f4b400;font-weight:700;margin-top:10px}
+
+/* SEARCH */
+.searchBox{
+width:100%;padding:15px;border-radius:30px;
+border:none;margin-bottom:20px;
+outline:none;
+}
+
+/* SERVICES */
+.service{
+background:linear-gradient(135deg,#1a2a44,#0b1220);
+}
+
+/* ADD FORM */
+.form{
+background:rgba(255,255,255,0.05);
+padding:20px;border-radius:15px;margin-bottom:30px
+}
+input,select{
+width:100%;padding:12px;margin:8px 0;
+border-radius:10px;border:none;outline:none;
+}
+
+/* FOOTER */
+footer{
+text-align:center;padding:40px;
+background:#050814;margin-top:50px;
+}
+
+@media(max-width:768px){
+.hero h1{font-size:2.2rem}
+.nav a{display:none}
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAV -->
+<div class="nav">
+<div class="logo">SmallGiant Market</div>
+<div>
+<a href="#">Home</a>
+<a href="#buy">Buy</a>
+<a href="#sell">Sell</a>
+<a href="#services">Services</a>
+</div>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+<div>
+<h1>Buy, Sell & <span class="gold">Grow</span></h1>
+<p>One platform for products, services & opportunities</p>
+<a class="btn primary" href="#buy">Start Buying</a>
+<a class="btn outline" href="#sell">Sell Now</a>
+</div>
+</section>
+
+<!-- BUY SECTION -->
+<section id="buy">
+<h2 class="title">Buy Items</h2>
+
+<input class="searchBox" id="search" placeholder="Search products...">
+
+<div class="grid" id="productList">
+
+<div class="card">
+<h3>Smartphone</h3>
+<p>Latest Android phone</p>
+<div class="price">N$ 3,500</div>
+</div>
+
+<div class="card">
+<h3>Laptop</h3>
+<p>Gaming Laptop GTX series</p>
+<div class="price">N$ 8,900</div>
+</div>
+
+<div class="card">
+<h3>Headphones</h3>
+<p>Wireless Bass Boost</p>
+<div class="price">N$ 600</div>
+</div>
+
+<div class="card">
+<h3>School Bag</h3>
+<p>Durable waterproof bag</p>
+<div class="price">N$ 250</div>
+</div>
+
+</div>
+</section>
+
+<!-- SELL SECTION -->
+<section id="sell">
+<h2 class="title">Sell Your Item</h2>
+
+<div class="form">
+<input type="text" id="itemName" placeholder="Item Name">
+<input type="text" id="itemDesc" placeholder="Description">
+<input type="number" id="itemPrice" placeholder="Price (N$)">
+<button class="btn primary" onclick="addItem()">Add Item</button>
+</div>
+
+<div class="grid" id="sellList"></div>
+</section>
+
+<!-- SERVICES -->
+<section id="services" class="service">
+<h2 class="title">Services</h2>
+
+<div class="grid">
+
+<div class="card">
+<h3>Website Development</h3>
+<p>Modern business websites</p>
+</div>
+
+<div class="card">
+<h3>Graphic Design</h3>
+<p>Logos, posters, branding</p>
+</div>
+
+<div class="card">
+<h3>Phone Repairs</h3>
+<p>Fast & affordable repair services</p>
+</div>
+
+<div class="card">
+<h3>Delivery Services</h3>
+<p>Local delivery support</p>
+</div>
+
+</div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+<h3>SmallGiant Market</h3>
+<p>Buy • Sell • Services Platform</p>
+</footer>
+
+<script>
+// SEARCH FILTER
+document.getElementById("search").addEventListener("keyup", function(){
+let filter = this.value.toLowerCase();
+let cards = document.querySelectorAll("#productList .card");
+
+cards.forEach(card=>{
+let text = card.innerText.toLowerCase();
+card.style.display = text.includes(filter) ? "block":"none";
+});
+});
+
+// ADD ITEM
+function addItem(){
+let name = document.getElementById("itemName").value;
+let desc = document.getElementById("itemDesc").value;
+let price = document.getElementById("itemPrice").value;
+
+if(!name || !price) return alert("Fill required fields");
+
+let div = document.createElement("div");
+div.className="card";
+div.innerHTML=`
+<h3>${name}</h3>
+<p>${desc}</p>
+<div class="price">N$ ${price}</div>
+`;
+
+document.getElementById("sellList").appendChild(div);
+
+document.getElementById("itemName").value="";
+document.getElementById("itemDesc").value="";
+document.getElementById("itemPrice").value="";
+}
+</script>
+
+</body>
+</html>
